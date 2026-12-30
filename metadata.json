@@ -1,0 +1,6 @@
+{
+  "name": "AB Dev Apps Store",
+  "description": "Free global Android app store with verified developer accounts, APK security inspection, ratings, and self-hosted cloud distribution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

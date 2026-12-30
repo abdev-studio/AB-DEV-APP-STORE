@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and saved wishlist",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Optional user email" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "wishlistAppIds": { "type": "array", "description": "Bounded list of saved app IDs" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "wishlistAppIds", "createdAt", "updatedAt"]
+    },
+    "DeveloperProfile": {
+      "title": "DeveloperProfile",
+      "description": "Free global developer studio account profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "studioName": { "type": "string", "description": "Public developer or company name" },
+        "handle": { "type": "string", "description": "Developer handle" },
+        "bio": { "type": "string", "description": "Developer bio" },
+        "websiteUrl": { "type": "string", "description": "Optional studio website" },
+        "supportEmail": { "type": "string", "description": "Optional public support email" },
+        "verified": { "type": "boolean", "description": "Admin-assigned verification flag" },
+        "totalDownloads": { "type": "integer", "description": "Aggregated installs" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "studioName", "handle", "bio", "verified", "totalDownloads", "createdAt", "updatedAt"]
+    },
+    "StoreApp": {
+      "title": "StoreApp",
+      "description": "Published Android application listing with cryptographic verification metadata",
+      "type": "object",
+      "properties": {
+        "developerId": { "type": "string", "description": "Owner developer UID" },
+        "developerName": { "type": "string", "description": "Studio display name" },
+        "developerVerified": { "type": "boolean", "description": "Whether developer is verified" },
+        "title": { "type": "string", "description": "App display title" },
+        "packageName": { "type": "string", "description": "Immutable Android package identifier" },
+        "summary": { "type": "string", "description": "Short tagline" },
+        "description": { "type": "string", "description": "Full app description" },
+        "category": { "type": "string", "enum": ["PRODUCTIVITY", "TOOLS", "GAMES", "FINANCE", "EDUCATION", "SECURITY", "SOCIAL"] },
+        "versionName": { "type": "string", "description": "Release version string" },
+        "versionCode": { "type": "integer", "description": "Monotonic version code" },
+        "minSdk": { "type": "integer", "description": "Minimum Android SDK" },
+        "apkUrl": { "type": "string", "description": "HTTPS download URL for APK binary" },
+        "apkSizeBytes": { "type": "integer", "description": "APK byte length" },
+        "apkSha256": { "type": "string", "description": "64-hex SHA-256 checksum of APK file" },
+        "signingCertSha256": { "type": "string", "description": "Immutable 64-hex signing certificate SHA-256" },
+        "permissions": { "type": "array", "description": "Declared Android permissions list" },
+        "iconUrl": { "type": "string", "description": "Optional app icon HTTPS URL" },
+        "changelog": { "type": "string", "description": "Release notes" },
+        "securityNotes": { "type": "string", "description": "Moderation or security scan summary" },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW", "VERIFIED", "QUARANTINED"] },
+        "downloadCount": { "type": "integer", "description": "Total downloads" },
+        "ratingSum": { "type": "integer", "description": "Sum of star ratings" },
+        "ratingCount": { "type": "integer", "description": "Number of reviews" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "developerId", "developerName", "developerVerified", "title", "packageName",
+        "summary", "description", "category", "versionName", "versionCode", "minSdk",
+        "apkUrl", "apkSizeBytes", "apkSha256", "signingCertSha256", "permissions",
+        "status", "downloadCount", "ratingSum", "ratingCount", "createdAt", "updatedAt"
+      ]
+    },
+    "AppReview": {
+      "title": "AppReview",
+      "description": "Verified user rating and review for an app",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "description": "Parent StoreApp document ID" },
+        "userId": { "type": "string", "description": "Reviewer UID" },
+        "authorName": { "type": "string", "description": "Reviewer display name" },
+        "rating": { "type": "integer", "description": "1 to 5 stars" },
+        "comment": { "type": "string", "description": "Review text" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["appId", "userId", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "SecurityReport": {
+      "title": "SecurityReport",
+      "description": "User-submitted security or safety report against an app",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "description": "Target app ID" },
+        "appTitle": { "type": "string", "description": "Target app title" },
+        "reporterId": { "type": "string", "description": "Reporter UID" },
+        "reason": { "type": "string", "enum": ["MALWARE_SUSPECTED", "BROKEN_APK", "IMPERSONATION", "PRIVACY_VIOLATION", "OTHER"] },
+        "details": { "type": "string", "description": "Report explanation" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "ACTIONED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["appId", "appTitle", "reporterId", "reason", "details", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and wishlists"
+    },
+    "/developers/{developerId}": {
+      "schema": { "$ref": "#/entities/DeveloperProfile" },
+      "description": "Free developer studio accounts"
+    },
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/StoreApp" },
+      "description": "Global Android app store catalog"
+    },
+    "/apps/{appId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/AppReview" },
+      "description": "Per-user app ratings and reviews"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SecurityReport" },
+      "description": "Security and abuse reports"
+    }
+  }
+}
